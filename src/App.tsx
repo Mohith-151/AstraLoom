@@ -392,7 +392,7 @@ export function App() {
       <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#070B19]/85 px-4 py-3 backdrop-blur-xl sm:px-6">
         <div className="flex items-center gap-3">
           <img
-            src="/favicon.svg"
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
             alt="AstraLoom star logo"
             className="h-10 w-10 rounded-xl shadow-[0_0_24px_rgba(251,191,36,0.22)]"
           />
