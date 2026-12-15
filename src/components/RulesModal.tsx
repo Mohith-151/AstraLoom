@@ -111,12 +111,12 @@ export const RulesModal: React.FC<RulesModalProps> = ({ open, onClose }) => {
               IG: @the_alchemy_book
             </a>
             <a
-              href="https://www.instagram.com/mohith_151_/"
+              href="https://www.instagram.com/_mohith_151_/"
               target="_blank"
               rel="noreferrer"
               className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-amber-200 transition hover:border-amber-300/40 hover:text-white"
             >
-              IG: @mohith_151_
+              IG: @_mohith_151_
             </a>
           </div>
         </div>

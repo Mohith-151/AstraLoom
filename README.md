@@ -14,7 +14,7 @@
 
 ## Credits
 - Astronymic script concept: `@the_alchemy_book`
-- AstraLoom builder: `@mohith_151_`
+- AstraLoom builder: `@_mohith_151_`
 
 ## Local Development
 
