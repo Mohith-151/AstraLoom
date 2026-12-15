@@ -42,12 +42,12 @@ interface ViewBox {
 }
 
 export function App() {
-  const [text, setText] = useState('ASTRA');
+  const [text, setText] = useState('HELLO');
   const [layoutStyle, setLayoutStyle] = useState<LayoutStyle>('celestial');
   const [seed, setSeed] = useState(1);
 
   const [graph, setGraph] = useState<ConstellationGraph>(() =>
-    buildConstellation('ASTRA', 'celestial', 1)
+    buildConstellation('HELLO', 'celestial', 1)
   );
 
   const [canvasSize, setCanvasSize] = useState({ width: 1280, height: 720 });
