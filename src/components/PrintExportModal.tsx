@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Download, Printer, X, Moon, Sun, Type } from 'lucide-react';
+import { Download, X, Moon, Sun, Type } from 'lucide-react';
 import { ConstellationGraph, getConstellationBounds } from '../engine/constellation';
 import { ConstellationSvg } from './ConstellationSvg';
 
@@ -7,14 +7,12 @@ interface PrintExportModalProps {
   open: boolean;
   onClose: () => void;
   graph: ConstellationGraph;
-  onTriggerBrowserPrint: (mode: 'sky' | 'print', includeCaption: boolean) => void;
 }
 
 export const PrintExportModal: React.FC<PrintExportModalProps> = ({
   open,
   onClose,
   graph,
-  onTriggerBrowserPrint,
 }) => {
   const [exportTheme, setExportTheme] = useState<'print' | 'sky'>('print');
   const [includeCaption, setIncludeCaption] = useState(false);
@@ -45,9 +43,9 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
     const svgEl = previewSvgRef.current;
     if (!svgEl) return;
     const bounds = getConstellationBounds(graph);
-    const w = Math.max(1200, Math.round(bounds.width * 2.5));
+    const w = Math.max(1400, Math.round(bounds.width * 2.5));
     const h = Math.max(
-      700,
+      800,
       Math.round((bounds.height + (includeCaption ? 44 : 0)) * 2.5)
     );
 
@@ -95,16 +93,16 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-amber-300/80">
-              Print & Export Studio
+              Export Studio
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold tracking-wide text-white">
-              Print or Save Your Constellation
+              Save Your Constellation (PNG / SVG)
             </h2>
           </div>
           <button
             onClick={onClose}
             className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
-            aria-label="Close print modal"
+            aria-label="Close export modal"
           >
             <X className="h-5 w-5" />
           </button>
@@ -171,7 +169,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
           />
         </div>
 
-        {/* Actions */}
+        {/* Export Actions: SVG & PNG only */}
         <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
           <button
             type="button"
@@ -184,18 +182,10 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/10"
+            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-200 to-cyan-200 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg transition hover:brightness-105"
           >
             <Download className="h-4 w-4" />
             Download PNG
-          </button>
-          <button
-            type="button"
-            onClick={() => onTriggerBrowserPrint(exportTheme, includeCaption)}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-200 to-cyan-200 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg transition hover:brightness-105"
-          >
-            <Printer className="h-4 w-4" />
-            Print Now
           </button>
         </div>
       </div>

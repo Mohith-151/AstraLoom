@@ -9,8 +9,12 @@
 - **Interactive Sky Studio:** Drag any Starting Star or Endpoint Star freely, swing letter directions, or branch any letter off an earlier star in the same word.
 - **Multi-Word Support:** Each word begins with its own Starting Star, linked from the previous word's ending star by a dashed line.
 - **Rules & Alphabet Key Modals:** Built-in celestial reference and Astronymic reading rules (including the clockwise branching rule) without cluttering the night sky.
-- **Print & Export:** Print or export SVG / high-res PNG **with the night-sky background** or **constellation-only on pure white**.
+- **PNG & SVG Export:** Download high-resolution PNG or crisp SVG **with the night-sky background** or **constellation-only on pure white**.
 - **100% Client-Side Privacy:** No accounts, no login, no database, and no local storage — everything clears when the tab closes.
+
+## Credits
+- Astronymic script concept: `@the_alchemy_book`
+- AstraLoom builder: `@mohith_151_`
 
 ## Local Development
 

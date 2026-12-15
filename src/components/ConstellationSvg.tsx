@@ -12,6 +12,7 @@ interface ConstellationSvgProps {
   graph: ConstellationGraph;
   theme: 'sky' | 'print';
   interactive?: boolean;
+  includeBackdrop?: boolean;
   svgRef?: React.RefObject<SVGSVGElement>;
   viewBox?: { x: number; y: number; w: number; h: number };
   selectedEdgeId?: string | null;
@@ -31,6 +32,7 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
   graph,
   theme,
   interactive = false,
+  includeBackdrop = true,
   svgRef,
   viewBox,
   selectedEdgeId = null,
@@ -107,13 +109,15 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
 
       {/* Background layer */}
       {isSky ? (
-        <SkyBackdrop
-          originX={vb.x - 40}
-          originY={vb.y - 40}
-          width={vb.w + 80}
-          height={vb.h + 80}
-          animate={interactive}
-        />
+        includeBackdrop ? (
+          <SkyBackdrop
+            originX={vb.x - 40}
+            originY={vb.y - 40}
+            width={vb.w + 80}
+            height={vb.h + 80}
+            animate={interactive}
+          />
+        ) : null
       ) : (
         <rect x={vb.x} y={vb.y} width={vb.w} height={vb.h} fill="#FFFFFF" />
       )}

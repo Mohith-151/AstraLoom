@@ -35,33 +35,3 @@
 .twinkle-star {
   animation: twinkle 4.6s ease-in-out infinite;
 }
-
-.print-only {
-  display: none;
-}
-
-@media print {
-  @page {
-    margin: 12mm;
-    size: landscape;
-  }
-
-  html,
-  body,
-  #root {
-    background: #ffffff !important;
-    height: auto !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  .print-only {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 92vh;
-  }
-}

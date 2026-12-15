@@ -1,5 +1,13 @@
 import React from 'react';
-import { X, Compass, Sparkles, GitBranch, ArrowLeftRight, AlertTriangle } from 'lucide-react';
+import {
+  X,
+  Compass,
+  Sparkles,
+  GitBranch,
+  ArrowLeftRight,
+  AlertTriangle,
+  Heart,
+} from 'lucide-react';
 
 interface RulesModalProps {
   open: boolean;
@@ -86,6 +94,31 @@ export const RulesModal: React.FC<RulesModalProps> = ({ open, onClose }) => {
 
         <div className="mt-5 rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-4 py-3 text-xs text-cyan-200/90">
           <strong>Distinct I vs J:</strong> To keep all 26 symbols unique, <strong>I</strong> places its small star at bottom-center while <strong>J</strong> shifts its small star to bottom-left.
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-400/20 bg-indigo-500/[0.06] px-4 py-3 text-xs text-slate-300">
+          <span className="flex items-center gap-1.5 font-medium text-amber-200">
+            <Heart className="h-3.5 w-3.5 text-amber-300" />
+            Credits
+          </span>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+            <a
+              href="https://www.instagram.com/the_alchemy_book/"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-cyan-200 transition hover:border-cyan-300/40 hover:text-white"
+            >
+              IG: @the_alchemy_book
+            </a>
+            <a
+              href="https://www.instagram.com/mohith_151_/"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-amber-200 transition hover:border-amber-300/40 hover:text-white"
+            >
+              IG: @mohith_151_
+            </a>
+          </div>
         </div>
       </div>
     </div>

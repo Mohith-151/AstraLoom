@@ -1,6 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
-import { ASTRONYMIC_ALPHABET, CONSONANT_CHARS, VOWEL_CHARS } from '../data/alphabet';
+import { ASTRONYMIC_ALPHABET } from '../data/alphabet';
 import { computeGlyphGeometry } from '../engine/constellation';
 import { StarShape } from './StarShape';
 
@@ -9,6 +9,8 @@ interface AlphabetModalProps {
   onClose: () => void;
   onPickLetter?: (char: string) => void;
 }
+
+const ALL_LETTERS = Object.keys(ASTRONYMIC_ALPHABET).sort();
 
 const GlyphPreview: React.FC<{ char: string }> = ({ char }) => {
   const spec = ASTRONYMIC_ALPHABET[char];
@@ -70,30 +72,6 @@ export const AlphabetModal: React.FC<AlphabetModalProps> = ({
 }) => {
   if (!open) return null;
 
-  const renderCard = (char: string) => {
-    const spec = ASTRONYMIC_ALPHABET[char];
-    return (
-      <button
-        key={char}
-        type="button"
-        onClick={() => onPickLetter?.(char)}
-        className="group flex flex-col items-center rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-left transition hover:border-amber-300/40 hover:bg-white/[0.07]"
-        title={`Click to add ${char}`}
-      >
-        <div className="flex w-full items-center justify-between px-1">
-          <span className="font-display text-base font-bold text-amber-200">{char}</span>
-          <span className="text-[10px] text-slate-400 group-hover:text-slate-200">
-            {spec.isVowel ? 'Vowel' : ''}
-          </span>
-        </div>
-        <GlyphPreview char={char} />
-        <span className="mt-0.5 text-center text-[11px] leading-tight text-slate-400">
-          {spec.description}
-        </span>
-      </button>
-    );
-  };
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4"
@@ -121,24 +99,29 @@ export const AlphabetModal: React.FC<AlphabetModalProps> = ({
           </button>
         </div>
 
-        {/* Framed Vowels box matching the reference sheet */}
-        <div className="mt-5 rounded-xl border border-amber-300/35 bg-amber-300/[0.04] p-4">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-amber-200/90">
-            Vowels
-          </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-            {VOWEL_CHARS.map(renderCard)}
-          </div>
-        </div>
-
-        {/* Consonants */}
-        <div className="mt-5">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-slate-300/80">
-            Consonants
-          </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
-            {CONSONANT_CHARS.map(renderCard)}
-          </div>
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
+          {ALL_LETTERS.map((char) => {
+            const spec = ASTRONYMIC_ALPHABET[char];
+            return (
+              <button
+                key={char}
+                type="button"
+                onClick={() => onPickLetter?.(char)}
+                className="group flex flex-col items-center rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-left transition hover:border-amber-300/40 hover:bg-white/[0.07]"
+                title={`Click to add ${char}`}
+              >
+                <div className="flex w-full items-center justify-between px-1">
+                  <span className="font-display text-base font-bold text-amber-200">
+                    {char}
+                  </span>
+                </div>
+                <GlyphPreview char={char} />
+                <span className="mt-0.5 text-center text-[11px] leading-tight text-slate-400">
+                  {spec.description}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
