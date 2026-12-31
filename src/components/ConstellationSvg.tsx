@@ -139,8 +139,8 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
               key={conn.id}
               x1={from.x + ux * 13}
               y1={from.y + uy * 13}
-              x2={to.x - ux * 18}
-              y2={to.y - uy * 18}
+              x2={to.x - ux * 23}
+              y2={to.y - uy * 23}
               stroke={connectorColor}
               strokeWidth={1.5}
               strokeDasharray="6 6"
@@ -158,8 +158,8 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
           const spec = ASTRONYMIC_ALPHABET[edge.char];
           if (!p1 || !p2 || !spec) return null;
 
-          const gapStart = p1.tier === 'start' ? 16 : 11;
-          const gapEnd = p2.tier === 'start' ? 16 : 11;
+          const gapStart = p1.tier === 'start' ? 22 : 11;
+          const gapEnd = p2.tier === 'start' ? 22 : 11;
           const geom = computeGlyphGeometry(p1, p2, spec, gapStart, gapEnd);
 
           const isSelected = interactive && selectedEdgeId === edge.id;

@@ -95,15 +95,27 @@ export const StarShape: React.FC<StarShapeProps> = ({
         />
       )}
 
-      {/* Selection or branch-target ring (dashed diamond/ring only in editor) */}
+      {/* Selection or branch-target ring (dashed ring only in editor) */}
       {(isSelected || isBranchTarget) && (
         <circle
-          r={tier === 'start' ? 20 : 14.5}
+          r={tier === 'start' ? 24 : 15}
           fill="none"
           stroke={isBranchTarget ? '#5EEAD4' : '#FDE68A'}
-          strokeWidth={1.4}
+          strokeWidth={1.5}
           strokeDasharray="3 3"
-          opacity={0.9}
+          opacity={0.92}
+        />
+      )}
+
+      {/* Word Starting Star outer circle (always rendered, essential in print without background) */}
+      {tier === 'start' && (
+        <circle
+          r={19}
+          fill="none"
+          stroke={isSky ? '#FFD97D' : '#0D111A'}
+          strokeWidth={isSky ? 1.35 : 1.6}
+          opacity={isSky ? 0.85 : 0.92}
+          filter={isSky ? 'url(#star-glow)' : undefined}
         />
       )}
 
