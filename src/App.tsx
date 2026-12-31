@@ -17,6 +17,7 @@ import {
   ArrowUpRight,
   ArrowDownLeft,
   ArrowDownRight,
+  X,
 } from 'lucide-react';
 import { ASTRONYMIC_ALPHABET } from './data/alphabet';
 import {
@@ -247,8 +248,14 @@ export function App() {
     starId: string,
     e: React.PointerEvent<SVGGElement>
   ) => {
-    if (branchingEdgeId) return;
     e.preventDefault();
+    if (branchingEdgeId) {
+      if (validBranchParentIds.has(starId)) {
+        setGraph((prev) => reparentEdgeInGraph(prev, branchingEdgeId, starId));
+        setBranchingEdgeId(null);
+      }
+      return;
+    }
     dragStateRef.current = { type: 'star', starId };
     setSelectedStarId(starId);
   };
@@ -602,21 +609,6 @@ export function App() {
           </div>
         )}
 
-        {/* Branching mode banner */}
-        {branchingEdgeId && (
-          <div className="absolute left-1/2 top-4 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full border border-teal-300/45 bg-[#071522]/90 px-4 py-2 text-xs text-teal-100 shadow-lg backdrop-blur-md">
-            <GitBranch className="h-4 w-4 text-teal-300" />
-            <span>Click any highlighted star in this word to branch from it</span>
-            <button
-              type="button"
-              onClick={() => setBranchingEdgeId(null)}
-              className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] hover:bg-white/20"
-            >
-              Cancel
-            </button>
-          </div>
-        )}
-
         {/* Near-vertical reminder */}
         {nearVerticalCount > 0 && (
           <div className="pointer-events-none absolute right-4 top-4 z-20 flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-950/80 px-3 py-2 text-xs text-amber-200 backdrop-blur-md">
@@ -666,135 +658,162 @@ export function App() {
 
       {/* Bottom Interactive Letter & Branching Inspector Dock */}
       {graph.words.length > 0 && (
-        <footer className="z-20 border-t border-white/10 bg-[#070B19]/90 px-4 py-2.5 backdrop-blur-xl sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              {graph.words.map((word, wIdx) => {
-                const wordEdges = graph.edges.filter((e) => e.wordIndex === wIdx);
-                return (
-                  <div
-                    key={`${wIdx}-${word}`}
-                    className="flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-2 py-1"
-                  >
-                    <span className="mr-1 text-[10px] font-mono uppercase text-amber-300/75">
-                      W{wIdx + 1}
-                    </span>
-                    {wordEdges.map((edge) => {
-                      const active = selectedEdgeId === edge.id;
-                      return (
-                        <button
-                          key={edge.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedEdgeId(active ? null : edge.id);
-                            setBranchingEdgeId(null);
-                          }}
-                          className={`h-6 min-w-6 rounded-md px-1.5 text-xs font-semibold transition ${
-                            active
-                              ? 'bg-amber-300 text-slate-950 shadow'
-                              : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                          }`}
-                        >
-                          {edge.char}
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-
-            {selectedEdge ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-slate-300">
-                  <strong className="text-amber-200">{selectedEdge.char}</strong>
-                  <span className="ml-1.5 hidden text-slate-400 lg:inline">
-                    ({ASTRONYMIC_ALPHABET[selectedEdge.char]?.description})
-                  </span>
+        <footer className="z-20 border-t border-white/10 bg-[#070B19]/90 px-3 py-2 backdrop-blur-xl sm:px-6 sm:py-2.5">
+          {branchingEdgeId ? (
+            <div className="flex items-center justify-between gap-2 py-0.5">
+              <div className="flex items-center gap-2 text-xs text-teal-100">
+                <GitBranch className="h-4 w-4 shrink-0 text-teal-300" />
+                <span>
+                  Tap any glowing <strong className="text-teal-300">teal star</strong> in the sky to branch
                 </span>
-
-                <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 py-1">
-                  <span className="px-1 text-[11px] text-slate-400">Swing:</span>
-                  <button
-                    type="button"
-                    onClick={() => swingSelectedEdge(-150)}
-                    className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
-                    title="Go Up-Left"
-                  >
-                    <ArrowUpLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => swingSelectedEdge(-30)}
-                    className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
-                    title="Go Up-Right"
-                  >
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => swingSelectedEdge(150)}
-                    className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
-                    title="Go Down-Left"
-                  >
-                    <ArrowDownLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => swingSelectedEdge(30)}
-                    className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
-                    title="Go Down-Right"
-                  >
-                    <ArrowDownRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                {branchParentCandidates.length > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    <select
-                      value={selectedEdge.fromId}
-                      onChange={(e) =>
-                        setGraph((prev) =>
-                          reparentEdgeInGraph(prev, selectedEdge.id, e.target.value)
-                        )
-                      }
-                      className="rounded-lg border border-white/15 bg-[#0C1329] px-2.5 py-1 text-xs text-slate-200 outline-none focus:border-teal-300/60"
-                      aria-label="Branch parent star"
+              </div>
+              <button
+                type="button"
+                onClick={() => setBranchingEdgeId(null)}
+                className="shrink-0 rounded-lg border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white hover:bg-white/20"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <div
+                className={`${
+                  selectedEdge ? 'hidden sm:flex' : 'flex'
+                } items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0`}
+              >
+                {graph.words.map((word, wIdx) => {
+                  const wordEdges = graph.edges.filter((e) => e.wordIndex === wIdx);
+                  return (
+                    <div
+                      key={`${wIdx}-${word}`}
+                      className="flex shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-2 py-1"
                     >
-                      {branchParentCandidates.map((node) => (
-                        <option key={node.id} value={node.id}>
-                          {node.orderInWord === 0
-                            ? 'From Starting Star'
-                            : `From Star #${node.orderInWord} (after ${graph.words[node.wordIndex]?.[node.orderInWord - 1] ?? ''})`}
-                        </option>
-                      ))}
-                    </select>
+                      <span className="mr-1 text-[10px] font-mono uppercase text-amber-300/75">
+                        W{wIdx + 1}
+                      </span>
+                      {wordEdges.map((edge) => {
+                        const active = selectedEdgeId === edge.id;
+                        return (
+                          <button
+                            key={edge.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedEdgeId(active ? null : edge.id);
+                              setBranchingEdgeId(null);
+                            }}
+                            className={`h-6 min-w-6 rounded-md px-1.5 text-xs font-semibold transition ${
+                              active
+                                ? 'bg-amber-300 text-slate-950 shadow'
+                                : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                            }`}
+                          >
+                            {edge.char}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
 
+              {selectedEdge ? (
+                <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+                  <span className="shrink-0 text-xs text-slate-300">
+                    <strong className="text-amber-200">{selectedEdge.char}</strong>
+                    <span className="ml-1.5 hidden text-slate-400 lg:inline">
+                      ({ASTRONYMIC_ALPHABET[selectedEdge.char]?.description})
+                    </span>
+                  </span>
+
+                  <div className="flex shrink-0 items-center gap-0.5 rounded-lg border border-white/10 bg-white/[0.03] px-1.5 py-0.5">
+                    <span className="px-1 text-[11px] text-slate-400">Swing:</span>
                     <button
                       type="button"
-                      onClick={() =>
-                        setBranchingEdgeId((curr) =>
-                          curr === selectedEdge.id ? null : selectedEdge.id
-                        )
-                      }
-                      className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-                        branchingEdgeId === selectedEdge.id
-                          ? 'border-teal-300/60 bg-teal-400/20 text-teal-200'
-                          : 'border-white/15 bg-white/[0.04] text-slate-200 hover:bg-white/10'
-                      }`}
+                      onClick={() => swingSelectedEdge(-150)}
+                      className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+                      title="Go Up-Left"
                     >
-                      <GitBranch className="h-3.5 w-3.5" />
-                      Pick on Sky
+                      <ArrowUpLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => swingSelectedEdge(-30)}
+                      className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+                      title="Go Up-Right"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => swingSelectedEdge(150)}
+                      className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+                      title="Go Down-Left"
+                    >
+                      <ArrowDownLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => swingSelectedEdge(30)}
+                      className="rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+                      title="Go Down-Right"
+                    >
+                      <ArrowDownRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                )}
-              </div>
-            ) : (
-              <span className="text-[11px] text-slate-400">
-                Tip: Click any letter above or line in the sky to branch it or change direction.
-              </span>
-            )}
-          </div>
+
+                  {branchParentCandidates.length > 1 && (
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <select
+                        value={selectedEdge.fromId}
+                        onChange={(e) =>
+                          setGraph((prev) =>
+                            reparentEdgeInGraph(prev, selectedEdge.id, e.target.value)
+                          )
+                        }
+                        className="hidden rounded-lg border border-white/15 bg-[#0C1329] px-2.5 py-1 text-xs text-slate-200 outline-none focus:border-teal-300/60 md:block"
+                        aria-label="Branch parent star"
+                      >
+                        {branchParentCandidates.map((node) => (
+                          <option key={node.id} value={node.id}>
+                            {node.orderInWord === 0
+                              ? 'From Starting Star'
+                              : `From Star #${node.orderInWord} (after ${graph.words[node.wordIndex]?.[node.orderInWord - 1] ?? ''})`}
+                          </option>
+                        ))}
+                      </select>
+
+                      <button
+                        type="button"
+                        onClick={() => setBranchingEdgeId(selectedEdge.id)}
+                        className="flex items-center gap-1 rounded-lg border border-teal-300/45 bg-teal-400/15 px-2.5 py-1 text-xs font-medium text-teal-200 transition hover:bg-teal-400/25"
+                      >
+                        <GitBranch className="h-3.5 w-3.5" />
+                        <span>Branch</span>
+                      </button>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedEdgeId(null);
+                      setBranchingEdgeId(null);
+                    }}
+                    className="ml-auto shrink-0 rounded-lg border border-white/10 bg-white/5 p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+                    aria-label="Deselect letter"
+                    title="Close letter controls"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <span className="hidden text-[11px] text-slate-400 sm:inline">
+                  Tip: Click any letter above or line in the sky to branch it or change direction.
+                </span>
+              )}
+            </div>
+          )}
         </footer>
       )}
 

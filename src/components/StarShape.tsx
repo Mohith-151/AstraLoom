@@ -61,7 +61,7 @@ export const StarShape: React.FC<StarShapeProps> = ({
       : '#A5C8FF'
     : '#0D111A';
 
-  const hitRadius = tier === 'start' ? 22 : tier === 'endpoint' ? 17 : 0;
+  const hitRadius = tier === 'start' ? 26 : tier === 'endpoint' ? 21 : 0;
 
   return (
     <g

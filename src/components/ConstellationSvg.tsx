@@ -177,6 +177,10 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
           return (
             <g
               key={edge.id}
+              onPointerDown={(e) => {
+                if (!interactive) return;
+                e.stopPropagation();
+              }}
               onClick={(e) => {
                 if (!interactive) return;
                 e.stopPropagation();
@@ -184,7 +188,7 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
               }}
               className={interactive ? 'cursor-pointer' : undefined}
             >
-              {/* Invisible thick hit line for easy clicking */}
+              {/* Invisible thick hit line for easy clicking & touch */}
               {interactive && (
                 <line
                   x1={p1.x}
@@ -192,7 +196,7 @@ export const ConstellationSvg: React.FC<ConstellationSvgProps> = ({
                   x2={p2.x}
                   y2={p2.y}
                   stroke="transparent"
-                  strokeWidth={22}
+                  strokeWidth={28}
                 />
               )}
 
