@@ -394,9 +394,9 @@ export function App() {
   }, [graph.edges, graph.nodes, selectedEdge]);
 
   return (
-    <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-[#040611] text-slate-100">
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[#040611] text-slate-100">
       {/* Top Space-Tech Navigation Header */}
-      <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#070B19]/85 px-4 py-3 backdrop-blur-xl sm:px-6">
+      <header className="z-20 shrink-0 flex flex-wrap items-center justify-between gap-2.5 border-b border-white/10 bg-[#070B19]/85 px-4 py-2.5 backdrop-blur-xl sm:gap-3 sm:px-6 sm:py-3">
         <div className="flex items-center gap-3">
           <img
             src={`${import.meta.env.BASE_URL}favicon.svg`}
@@ -463,7 +463,7 @@ export function App() {
       </header>
 
       {/* Control Bar: Name Input & Star Layout Controls */}
-      <div className="z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#090F24]/75 px-4 py-2.5 backdrop-blur-md sm:px-6">
+      <div className="z-10 shrink-0 flex flex-wrap items-center justify-between gap-2.5 border-b border-white/10 bg-[#090F24]/75 px-4 py-2 backdrop-blur-md sm:gap-3 sm:px-6 sm:py-2.5">
         <div className="flex min-w-[240px] max-w-xl flex-1 items-center gap-2.5">
           <label htmlFor="name-input" className="sr-only">
             Type a name or word
@@ -538,7 +538,7 @@ export function App() {
       {/* Main Full-Screen Interactive Night Sky Canvas */}
       <main
         ref={mainRef}
-        className="relative flex-1 overflow-hidden"
+        className="relative min-h-0 flex-1 overflow-hidden"
         onWheel={handleWheel}
       >
         {/* Dedicated full-bleed night sky backdrop (never shrinks or leaves gaps) */}
@@ -658,7 +658,7 @@ export function App() {
 
       {/* Bottom Interactive Letter & Branching Inspector Dock */}
       {graph.words.length > 0 && (
-        <footer className="z-20 border-t border-white/10 bg-[#070B19]/90 px-3 py-2 backdrop-blur-xl sm:px-6 sm:py-2.5">
+        <footer className="z-20 shrink-0 border-t border-white/10 bg-[#070B19]/90 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-6 sm:py-2.5">
           {branchingEdgeId ? (
             <div className="flex items-center justify-between gap-2 py-0.5">
               <div className="flex items-center gap-2 text-xs text-teal-100">
